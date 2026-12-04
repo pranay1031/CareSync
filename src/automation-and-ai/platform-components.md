@@ -56,7 +56,6 @@ All components below are packaged inside `update-set/sys_remote_update_set_c75fc
 | :--- | :--- | :--- | :--- |
 | `chatbot api` | `Generate Content` | `POST` | `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent` |
 | `chatbot api` | `Default GET` | `GET` | `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` |
-| *(Dynamic via `FHIREmrClient`)* | HL7 FHIR R4 | `GET` | `https://hapi.fhir.org/baseR4` (`Observation`, `Condition`, `AllergyIntolerance`, `MedicationRequest`) |
 
 ---
 

@@ -6,7 +6,7 @@
     // -----------------------------------------
     // PATIENT COUNT
     // -----------------------------------------
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
     patientGR.addActiveQuery();
     patientGR.query();
 
@@ -16,7 +16,7 @@
     // -----------------------------------------
     // CLINICAL TASKS
     // -----------------------------------------
-    var taskGR = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var taskGR = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     // Try to find tasks assigned to the current doctor.
     // Works when the field stores the user's sys_id.
@@ -31,7 +31,7 @@
     // -----------------------------------------
     // URGENT / HIGH PRIORITY TASKS
     // -----------------------------------------
-    var urgentGR = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var urgentGR = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     urgentGR.addQuery('priority', '1');
     urgentGR.query();
@@ -42,7 +42,7 @@
     // -----------------------------------------
     // MEDICATION ACTIVITY
     // -----------------------------------------
-    var medGR = new GlideRecord(
+    var medGR = new GlideRecordSecure(
         'x_snc_caresync_1_medication_administration_record'
     );
 
@@ -54,7 +54,7 @@
     // -----------------------------------------
     // BED OCCUPANCY
     // -----------------------------------------
-    var bedGR = new GlideRecord(
+    var bedGR = new GlideRecordSecure(
         'x_snc_caresync_1_bed_management'
     );
 
@@ -93,7 +93,7 @@
     // -----------------------------------------
     data.activity = [];
 
-    var activityGR = new GlideRecord(
+    var activityGR = new GlideRecordSecure(
         'x_snc_caresync_1_clinical_task'
     );
 

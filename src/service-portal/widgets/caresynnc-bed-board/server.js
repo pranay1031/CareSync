@@ -2,7 +2,7 @@
     data.beds = [];
     var available = 0;
 
-    var gr = new GlideRecord('x_snc_caresync_1_bed_management');
+    var gr = new GlideRecordSecure('x_snc_caresync_1_bed_management');
     gr.query();
     
     while (gr.next()) {

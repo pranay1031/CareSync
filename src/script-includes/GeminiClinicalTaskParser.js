@@ -19,7 +19,13 @@ GeminiClinicalTaskParser.prototype = {
 
             var request = new sn_ws.RESTMessageV2();
             request.setHttpMethod('post');
-            request.setEndpoint('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + gs.getProperty('caresync.gemini.api_key'));
+            var apiKey = gs.getProperty('x_snc_caresync_1.caresync.gemini.api_key') || gs.getProperty('caresync.gemini.api_key');
+            if (!apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+                gs.warn('GeminiClinicalTaskParser skipped: Gemini API key is not configured.');
+                return { task_type: '', assigned_dept: '', priority: '3', medication_name: '', ai_confidence: 0 };
+            }
+            request.setEndpoint('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent');
+            request.setRequestHeader('x-goog-api-key', apiKey);
             request.setRequestHeader('Content-Type', 'application/json');
             request.setRequestBody(JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }));
 

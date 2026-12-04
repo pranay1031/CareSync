@@ -11,7 +11,7 @@
         return;
     }
 
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     if (!patientGR.get(patientId)) {
         data.error = 'Patient record not found.';

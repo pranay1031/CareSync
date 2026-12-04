@@ -19,13 +19,13 @@ erDiagram
 ## Custom Tables (`sys_db_object`)
 
 ### 1. Patient (`x_snc_caresync_1_patient`)
-Stores master patient demographics, admission metadata, FHIR R4 linkage, barcode ID, and DPDP consent. Auto-numbered with prefix **`PAT`** (7 digits via `sys_number`).
+Stores master patient demographics, admission metadata, external hospital ID, barcode ID, and DPDP consent. Auto-numbered with prefix **`PAT`** (7 digits via `sys_number`).
 
 | Column Name | Label | Type | Notes / Choices |
 | :--- | :--- | :--- | :--- |
 | `number` | Number | `string` | Auto-generated (`PAT0000001`) |
 | `patient_name` | Patient Name | `string` | Display name |
-| `u_fhir_patient_id` | FHIR Patient ID | `string` | External HL7 FHIR R4 patient identifier (`FHIREmrClient`) |
+| `u_fhir_patient_id` | FHIR Patient ID | `string` | Optional external patient identifier |
 | `age` | Age | `integer` | Patient age |
 | `gender` | Gender | `choice` | `Male`, `Female`, `Others` |
 | `blood_group` | Blood Group | `choice` | `A`, `A-`, `B`, `B-`, `AB`, `AB-`, `O`, `O-` |

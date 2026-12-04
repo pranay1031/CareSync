@@ -22,7 +22,7 @@
     // PATIENTS
     // --------------------------------------------------
 
-    var patient = new GlideRecord('x_snc_caresync_1_patient');
+    var patient = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     while (patient.next()) {
 
@@ -47,7 +47,7 @@
     // CARE PLANS
     // --------------------------------------------------
 
-    var carePlan = new GlideRecord('x_snc_caresync_1_care_plan');
+    var carePlan = new GlideRecordSecure('x_snc_caresync_1_care_plan');
 
     while (carePlan.next()) {
         data.stats.carePlans++;
@@ -58,7 +58,7 @@
     // CLINICAL TASKS
     // --------------------------------------------------
 
-    var task = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var task = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     while (task.next()) {
 
@@ -84,7 +84,7 @@
     // BED MANAGEMENT
     // --------------------------------------------------
 
-    var bed = new GlideRecord('x_snc_caresync_1_bed_management');
+    var bed = new GlideRecordSecure('x_snc_caresync_1_bed_management');
 
     while (bed.next()) {
 
@@ -114,7 +114,7 @@
     // --------------------------------------------------
 
     var medication =
-        new GlideRecord(
+        new GlideRecordSecure(
             'x_snc_caresync_1_medication_administration_record'
         );
 
@@ -167,7 +167,7 @@
 
 
     var admissions =
-        new GlideRecord('x_snc_caresync_1_patient');
+        new GlideRecordSecure('x_snc_caresync_1_patient');
 
     admissions.addNotNullQuery('admission_date');
 

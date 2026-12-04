@@ -10,7 +10,7 @@
 
 ## Problem & Hospital-Economics Context
 
-Multi-specialty hospitals rely heavily on phone calls, paper sticky notes, and disconnected EMR messages to coordinate care transitions across surgery, ICU nursing, pharmacy, physiotherapy, and dietetics.
+Multi-specialty hospitals rely heavily on phone calls, paper sticky notes, and disconnected clinical messages to coordinate care transitions across surgery, ICU nursing, pharmacy, physiotherapy, and dietetics.
 
 | Metric | Healthcare Context |
 | :--- | :--- |
@@ -21,7 +21,7 @@ Multi-specialty hospitals rely heavily on phone calls, paper sticky notes, and d
 
 ---
 
-## Six Signature Capabilities + Top-1% Differentiators
+## Six Signature Capabilities + Feature Goals
 
 | # | Capability | Core Mechanism | Differentiator |
 | :--- | :--- | :--- | :--- |
@@ -30,7 +30,7 @@ Multi-specialty hospitals rely heavily on phone calls, paper sticky notes, and d
 | **03** | **Family Voice Agent** | AI Agent / Virtual Agent scoped strictly to doctor-approved Care Plan status fields | DPDP Act (2023) Privacy Guardrails & ACL Isolation |
 | **04** | **Medication Safety Loop** | Bedside barcode/QR validation (`Html5QrcodeScanner`) against patient & task/MAR records | Reuses the same core Clinical Task & escalation backbone |
 | **05** | **Medication Time-to-Time Tracking** | End-to-end dose lifecycle (`Scheduled` → `Upcoming` → `Administered` / `Missed` / `Mismatched`) | Tamper-evident MAR audit trail |
-| **06** | **Multi-Channel Notifications** | Escalation across portal push, email audit trail, and automated voice/IVR alerts | Notifications with acknowledgement & re-escalation |
+| **06** | **Voice Calling Agent & Multi-Channel Alerts** *(Feature Goal)* | Automated outbound telephony/IVR voice calls (Twilio / Hospital PBX) with DTMF acknowledgement & smart re-escalation, plus multilingual (Telugu & English) patient appointment/medication/symptom calls with transcript logging | Alerts that cannot be missed on busy wards + automated patient outreach |
 | **07** | **Live SLA Breach Ticker** *(Demo Highlight)* | Real-time ticking counter (`₹ X lost · Y min Z sec over SLA`) tied to bed-day economics | Makes operational delay cost immediately visible |
 
 ---
@@ -60,5 +60,5 @@ Multi-specialty hospitals rely heavily on phone calls, paper sticky notes, and d
 | :--- | :--- | :--- |
 | **Devadula Rohit** | Team Lead & Solution Architect | Architecture design, project coordination, documentation, Live SLA Breach Ticker narrative |
 | **Meesala Vamsi** | ServiceNow Workflow Developer | Flow Designer workflows, Business Rules, SLA policies, escalation & medication tracking |
-| **Avala Sai** | Integration Developer | HL7 FHIR / EMR REST APIs, Now Assist / GenAI integration, Virtual Agent & AI confidence loop |
+| **Avala Sai** | Integration Developer | Now Assist / GenAI integration, Virtual Agent, AI confidence loop & Voice Calling Agent roadmap |
 | **Chittemreddy Pranay** | UI/UX & Service Portal Developer | Service Portal (`caresync1`), Clinical Dashboards, Analytics, Patient Views, Barcode/Voice UI |

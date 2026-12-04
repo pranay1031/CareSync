@@ -4,7 +4,7 @@
      var scannedBarcode = input.scannedId.trim();
      
      // 1. Try to find a Patient record
-     var patientGR = new GlideRecord('x_snc_caresync_1_patient'); 
+     var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient'); 
      
      if (patientGR.get('number', scannedBarcode)) {
         
@@ -23,7 +23,7 @@
      } else {
         
         // 2. Try to find a Task record
-        var taskGR = new GlideRecord('task');
+        var taskGR = new GlideRecordSecure('task');
         
         if (taskGR.get('number', scannedBarcode)) {
            

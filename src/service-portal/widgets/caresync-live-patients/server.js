@@ -2,7 +2,7 @@
 
     data.patients = [];
 
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     patientGR.orderBy('patient_name');
     patientGR.setLimit(100);

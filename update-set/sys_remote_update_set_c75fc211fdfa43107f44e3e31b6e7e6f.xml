@@ -138,7 +138,7 @@
   }, 500);
 };]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css/&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;voice_input_mic&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
   
-}]]&gt;&lt;/link&gt;&lt;name&gt;Voice Input Mic&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+}]]&gt;&lt;/link&gt;&lt;name&gt;Voice Input Mic&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
   /* populate the 'data' object */
   /* e.g., data.table = $sp.getValue('table'); */
 
@@ -203,7 +203,7 @@
                 if (window.caresyncRec) window.caresyncRec.stop();&#13;
                 window.isDictatingActive = false;&#13;
                 if (btn) {&#13;
-                    btn.innerHTML = ']]>🎤<![CDATA[ Click to Speak';&#13;
+                    btn.textContent = ']]>🎤<![CDATA[ Click to Speak';&#13;
                     btn.style.backgroundColor = '#2b50ed';&#13;
                 }&#13;
             } else {&#13;
@@ -241,7 +241,7 @@
                 window.caresyncRec.onerror = function() {&#13;
                     window.isDictatingActive = false;&#13;
                     if (btn) {&#13;
-                        btn.innerHTML = ']]>🎤<![CDATA[ Click to Speak';&#13;
+                        btn.textContent = ']]>🎤<![CDATA[ Click to Speak';&#13;
                         btn.style.backgroundColor = '#2b50ed';&#13;
                     }&#13;
                 };&#13;
@@ -249,7 +249,7 @@
                 window.caresyncRec.onend = function() {&#13;
                     window.isDictatingActive = false;&#13;
                     if (btn) {&#13;
-                        btn.innerHTML = ']]>🎤<![CDATA[ Click to Speak';&#13;
+                        btn.textContent = ']]>🎤<![CDATA[ Click to Speak';&#13;
                         btn.style.backgroundColor = '#2b50ed';&#13;
                     }&#13;
                 };&#13;
@@ -257,7 +257,7 @@
                 window.caresyncRec.start();&#13;
                 window.isDictatingActive = true;&#13;
                 if (btn) {&#13;
-                    btn.innerHTML = ']]>🔴<![CDATA[ Listening... Speak now';&#13;
+                    btn.textContent = ']]>🔴<![CDATA[ Listening... Speak now';&#13;
                     btn.style.backgroundColor = '#d9534f';&#13;
                 }&#13;
             }&#13;
@@ -3335,7 +3335,7 @@ This topic is intended for authenticated patient users and must respect the pati
      var scannedBarcode = input.scannedId.trim();
      
      // 1. Try to find a Patient record
-     var patientGR = new GlideRecord('x_snc_caresync_1_patient'); 
+     var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient'); 
      
      if (patientGR.get('number', scannedBarcode)) {
         
@@ -3354,7 +3354,7 @@ This topic is intended for authenticated patient users and must respect the pati
      } else {
         
         // 2. Try to find a Task record
-        var taskGR = new GlideRecord('task');
+        var taskGR = new GlideRecordSecure('task');
         
         if (taskGR.get('number', scannedBarcode)) {
            
@@ -7736,7 +7736,13 @@ GeminiClinicalTaskParser.prototype = {
 
             var request = new sn_ws.RESTMessageV2();
             request.setHttpMethod('post');
-            request.setEndpoint('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + gs.getProperty('caresync.gemini.api_key'));
+            var apiKey = gs.getProperty('x_snc_caresync_1.caresync.gemini.api_key') || gs.getProperty('caresync.gemini.api_key');
+            if (!apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+                gs.warn('GeminiClinicalTaskParser skipped: Gemini API key is not configured.');
+                return { task_type: '', assigned_dept: '', priority: '3', medication_name: '', ai_confidence: 0 };
+            }
+            request.setEndpoint('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent');
+            request.setRequestHeader('x-goog-api-key', apiKey);
             request.setRequestHeader('Content-Type', 'application/json');
             request.setRequestBody(JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }));
 
@@ -27534,7 +27540,7 @@ Respond ONLY with a valid JSON object matching this structure:
     data.beds = [];
     var available = 0;
 
-    var gr = new GlideRecord('x_snc_caresync_1_bed_management');
+    var gr = new GlideRecordSecure('x_snc_caresync_1_bed_management');
     gr.query();
     
     while (gr.next()) {
@@ -29860,79 +29866,6 @@ Respond ONLY with a valid JSON object matching this structure:
 <update_domain>global</update_domain>
 <update_guid/>
 <update_guid_history/>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="CareSync-1">35b34d42ac2603107f44caf6b7097196</application>
-<category>customer</category>
-<comments/>
-<name>sys_script_include_3fb5ab38c5ba03107f44d0f771f4202a</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_snc_caresync_1.FHIREmrClient&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;FHIREmrClient&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var FHIREmrClient = Class.create();
-FHIREmrClient.prototype = {
-    initialize: function() {
-        this.endpoint = 'https://hapi.fhir.org/baseR4';
-    },
-
-    _get: function(path) {
-        var r = new sn_ws.RESTMessageV2();
-        r.setHttpMethod('GET');
-        r.setEndpoint(this.endpoint + '/' + path);
-        r.setRequestHeader('Accept', 'application/fhir+json');
-        var response = r.execute();
-        return JSON.parse(response.getBody());
-    },
-
-    _entries: function(bundle) {
-        if (!bundle || !bundle.entry) return [];
-        return bundle.entry.map(function(e) { return e.resource; });
-    },
-
-    getVitals: function(fhirId) {
-        try {
-            return this._entries(this._get('Observation?patient=' + fhirId + '&amp;category=vital-signs&amp;_sort=-date&amp;_count=10'));
-        } catch (e) { gs.error('[FHIREmrClient] getVitals: ' + e.message); return []; }
-    },
-    getLabs: function(fhirId) {
-        try {
-            return this._entries(this._get('Observation?patient=' + fhirId + '&amp;category=laboratory&amp;_sort=-date&amp;_count=10'));
-        } catch (e) { gs.error('[FHIREmrClient] getLabs: ' + e.message); return []; }
-    },
-    getConditions: function(fhirId) {
-        try {
-            return this._entries(this._get('Condition?patient=' + fhirId));
-        } catch (e) { gs.error('[FHIREmrClient] getConditions: ' + e.message); return []; }
-    },
-    getAllergies: function(fhirId) {
-        try {
-            return this._entries(this._get('AllergyIntolerance?patient=' + fhirId));
-        } catch (e) { gs.error('[FHIREmrClient] getAllergies: ' + e.message); return []; }
-    },
-    getMedications: function(fhirId) {
-        try {
-            return this._entries(this._get('MedicationRequest?patient=' + fhirId + '&amp;_sort=-authoredon&amp;_count=10'));
-        } catch (e) { gs.error('[FHIREmrClient] getMedications: ' + e.message); return []; }
-    },
-
-    type: 'FHIREmrClient'
-};]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-08-17 06:46:19&lt;/sys_created_on&gt;&lt;sys_id&gt;3fb5ab38c5ba03107f44d0f771f4202a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;FHIREmrClient&lt;/sys_name&gt;&lt;sys_package display_value="CareSync-1" source="x_snc_caresync_1"&gt;35b34d42ac2603107f44caf6b7097196&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="CareSync-1"&gt;35b34d42ac2603107f44caf6b7097196&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_3fb5ab38c5ba03107f44d0f771f4202a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-08-17 06:46:19&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-1672010332</payload_hash>
-<remote_update_set display_value="CareSync-1">c75fc211fdfa43107f44e3e31b6e7e6f</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>admin</sys_created_by>
-<sys_created_on>2026-08-18 13:43:45</sys_created_on>
-<sys_id>2b5f4611fdfa43107f44e3e31b6e7e4d</sys_id>
-<sys_mod_count>0</sys_mod_count>
-<sys_recorded_at>1a0151bd0fb0000001</sys_recorded_at>
-<sys_updated_by>admin</sys_updated_by>
-<sys_updated_on>2026-08-18 13:43:45</sys_updated_on>
-<table/>
-<target_name>FHIREmrClient</target_name>
-<type>Script Include</type>
-<update_domain>global</update_domain>
-<update_guid>cf36a77843ba0310948cf9e4cf77a240</update_guid>
-<update_guid_history>cf36a77843ba0310948cf9e4cf77a240:-1672010332</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>
@@ -43848,7 +43781,7 @@ This topic is intended for authenticated patient users and must respect the pati
 
     data.patients = [];
 
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     patientGR.orderBy('patient_name');
     patientGR.setLimit(100);
@@ -44203,7 +44136,7 @@ This topic is intended for authenticated patient users and must respect the pati
         return;
     }
 
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     if (!patientGR.get(patientId)) {
         data.error = 'Patient record not found.';
@@ -45668,7 +45601,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     // PATIENT COUNT
     // -----------------------------------------
-    var patientGR = new GlideRecord('x_snc_caresync_1_patient');
+    var patientGR = new GlideRecordSecure('x_snc_caresync_1_patient');
     patientGR.addActiveQuery();
     patientGR.query();
 
@@ -45678,7 +45611,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     // CLINICAL TASKS
     // -----------------------------------------
-    var taskGR = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var taskGR = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     // Try to find tasks assigned to the current doctor.
     // Works when the field stores the user's sys_id.
@@ -45693,7 +45626,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     // URGENT / HIGH PRIORITY TASKS
     // -----------------------------------------
-    var urgentGR = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var urgentGR = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     urgentGR.addQuery('priority', '1');
     urgentGR.query();
@@ -45704,7 +45637,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     // MEDICATION ACTIVITY
     // -----------------------------------------
-    var medGR = new GlideRecord(
+    var medGR = new GlideRecordSecure(
         'x_snc_caresync_1_medication_administration_record'
     );
 
@@ -45716,7 +45649,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     // BED OCCUPANCY
     // -----------------------------------------
-    var bedGR = new GlideRecord(
+    var bedGR = new GlideRecordSecure(
         'x_snc_caresync_1_bed_management'
     );
 
@@ -45755,7 +45688,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // -----------------------------------------
     data.activity = [];
 
-    var activityGR = new GlideRecord(
+    var activityGR = new GlideRecordSecure(
         'x_snc_caresync_1_clinical_task'
     );
 
@@ -46755,7 +46688,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // PATIENTS
     // --------------------------------------------------
 
-    var patient = new GlideRecord('x_snc_caresync_1_patient');
+    var patient = new GlideRecordSecure('x_snc_caresync_1_patient');
 
     while (patient.next()) {
 
@@ -46780,7 +46713,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // CARE PLANS
     // --------------------------------------------------
 
-    var carePlan = new GlideRecord('x_snc_caresync_1_care_plan');
+    var carePlan = new GlideRecordSecure('x_snc_caresync_1_care_plan');
 
     while (carePlan.next()) {
         data.stats.carePlans++;
@@ -46791,7 +46724,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // CLINICAL TASKS
     // --------------------------------------------------
 
-    var task = new GlideRecord('x_snc_caresync_1_clinical_task');
+    var task = new GlideRecordSecure('x_snc_caresync_1_clinical_task');
 
     while (task.next()) {
 
@@ -46817,7 +46750,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // BED MANAGEMENT
     // --------------------------------------------------
 
-    var bed = new GlideRecord('x_snc_caresync_1_bed_management');
+    var bed = new GlideRecordSecure('x_snc_caresync_1_bed_management');
 
     while (bed.next()) {
 
@@ -46847,7 +46780,7 @@ This topic is intended for authenticated patient users and must respect the pati
     // --------------------------------------------------
 
     var medication =
-        new GlideRecord(
+        new GlideRecordSecure(
             'x_snc_caresync_1_medication_administration_record'
         );
 
@@ -46900,7 +46833,7 @@ This topic is intended for authenticated patient users and must respect the pati
 
 
     var admissions =
-        new GlideRecord('x_snc_caresync_1_patient');
+        new GlideRecordSecure('x_snc_caresync_1_patient');
 
     admissions.addNotNullQuery('admission_date');
 
