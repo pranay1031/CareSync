@@ -1,0 +1,45 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h2 class="panel-title">Universal Barcode Scanner</h2>
+  </div>
+  <div class="panel-body">
+    
+    <!-- Camera Feed -->
+    <div id="reader" style="width: 100%; max-width: 500px; margin: 0 auto;"></div>
+    
+    <hr/>
+
+    <!-- IF RECORD IS A PATIENT: Display Medical Data -->
+    <div ng-if="c.data.type == 'patient'" class="alert alert-success mt-3">
+      <h3>Patient Identified</h3>
+      <p><strong>Patient Number:</strong> {{c.data.record.number}}</p>
+      <p><strong>Name:</strong> {{c.data.record.patient_name}}</p>
+      <p><strong>Age:</strong> {{c.data.record.age}}</p>
+      
+      <hr/>
+      
+      <h4>Medical Details</h4>
+      <p><strong>Blood Group:</strong> {{c.data.record.blood_group}}</p>
+      <p><strong>Diagnosis:</strong> {{c.data.record.diagnosis}}</p>
+      <p><strong>Allergies:</strong> {{c.data.record.allergies}}</p>
+      
+      <hr/>
+      
+      <h4>Emergency Info</h4>
+      <p><strong>Contact:</strong> {{c.data.record.emergency_contact}}</p>
+    </div>
+
+    <!-- IF RECORD IS A TASK: Display Task Data -->
+    <div ng-if="c.data.type == 'task'" class="alert alert-info mt-3">
+      <h3>Task Identified</h3>
+      <p><strong>Task Number:</strong> {{c.data.record.number}}</p>
+      <p><strong>Details:</strong> {{c.data.record.short_description}}</p>
+    </div>
+
+    <!-- Error Message -->
+    <div ng-if="c.data.error" class="alert alert-danger mt-3">
+      <p>{{c.data.error}}</p>
+    </div>
+
+  </div>
+</div>

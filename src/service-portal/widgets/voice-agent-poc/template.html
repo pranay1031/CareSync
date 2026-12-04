@@ -1,0 +1,19 @@
+<div class="panel panel-primary text-center p-md">
+  <h3><i class="fa fa-microphone"></i> Voice Agent Assistant</h3>
+  <p class="text-muted">Click the button below and speak into your microphone.</p>
+  
+  <button class="btn btn-lg" ng-class="c.data.isListening ? 'btn-danger' : 'btn-success'" ng-click="c.toggleListening()">
+    <i class="fa" ng-class="c.data.isListening ? 'fa-stop' : 'fa-microphone'"></i> 
+    {{c.data.isListening ? 'Listening...' : 'Start Voice Assistant'}}
+  </button>
+
+  <div class="m-t-lg" ng-if="c.data.spokenText">
+    <strong>You Said:</strong>
+    <p class="lead text-info">"{{c.data.spokenText}}"</p>
+  </div>
+
+  <div class="m-t-md" ng-if="c.data.botResponse">
+    <strong>Agent Replied:</strong>
+    <p class="lead text-success">"{{c.data.botResponse}}"</p>
+  </div>
+</div>

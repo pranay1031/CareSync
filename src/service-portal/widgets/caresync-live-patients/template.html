@@ -1,0 +1,117 @@
+<div class="caresync-patients">
+
+  <div class="patients-header">
+    <div>
+      <h2>Patients</h2>
+      <p>Live patient information</p>
+    </div>
+
+    <div class="patient-count">
+      {{c.data.patients.length}} Patients
+    </div>
+  </div>
+
+  <div class="search-area">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by patient name, number, diagnosis or room..."
+        ng-model="c.searchText">
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+
+    <table class="patient-table">
+
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Number</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Department</th>
+          <th>Diagnosis</th>
+          <th>Room</th>
+          <th>Bed</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr
+          ng-repeat="patient in c.data.patients | filter:c.searchText"
+          ng-click="c.openPatient(patient.sys_id)"
+          class="patient-row">
+
+          <td>
+            <div class="patient-name">
+              <div class="patient-avatar">
+                {{patient.name.charAt(0)}}
+              </div>
+
+              <div>
+                <strong>{{patient.name}}</strong>
+                <small>{{patient.fhir_id}}</small>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            {{patient.number}}
+          </td>
+
+          <td>
+            {{patient.age}}
+          </td>
+
+          <td>
+            {{patient.gender}}
+          </td>
+
+          <td>
+            {{patient.department}}
+          </td>
+
+          <td>
+            {{patient.diagnosis}}
+          </td>
+
+          <td>
+            {{patient.room}}
+          </td>
+
+          <td>
+            {{patient.bed}}
+          </td>
+
+          <td>
+            <span
+              class="status-badge"
+              ng-class="patient.active ? 'active' : 'inactive'">
+
+              {{patient.active ? 'Active' : 'Inactive'}}
+
+            </span>
+          </td>
+
+        </tr>
+
+        <tr ng-if="(c.data.patients | filter:c.searchText).length == 0">
+
+          <td colspan="9" class="no-results">
+            No patients found.
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,241 @@
+<div class="caresync-dashboard">
+
+  <!-- Welcome -->
+  <div class="welcome-section">
+
+    <div>
+      <div class="small-label">CARESYNC CLINICAL COMMAND CENTER</div>
+
+      <h1>
+        Good <span>{{c.greeting}}</span>,
+        Dr. {{data.doctor_name}}
+      </h1>
+
+      <p>
+        Here's your live clinical overview for today.
+      </p>
+    </div>
+
+    <div class="clock-box">
+      <div class="clock" id="liveClock">
+        {{c.currentTime}}
+      </div>
+
+      <div class="date">
+        {{c.currentDate}}
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+
+    <div class="kpi-card">
+      <div class="kpi-icon">👥</div>
+
+      <div>
+        <div class="kpi-title">Patients</div>
+        <div class="kpi-value">
+          {{data.patient_count}}
+        </div>
+        <div class="kpi-subtitle">
+          Active patients
+        </div>
+      </div>
+    </div>
+
+
+    <div class="kpi-card">
+      <div class="kpi-icon">🩺</div>
+
+      <div>
+        <div class="kpi-title">My Tasks</div>
+        <div class="kpi-value">
+          {{data.my_tasks}}
+        </div>
+        <div class="kpi-subtitle">
+          Assigned clinical tasks
+        </div>
+      </div>
+    </div>
+
+
+    <div class="kpi-card urgent">
+      <div class="kpi-icon">🚨</div>
+
+      <div>
+        <div class="kpi-title">Urgent</div>
+        <div class="kpi-value">
+          {{data.urgent_tasks}}
+        </div>
+        <div class="kpi-subtitle">
+          High priority tasks
+        </div>
+      </div>
+    </div>
+
+
+    <div class="kpi-card">
+      <div class="kpi-icon">💊</div>
+
+      <div>
+        <div class="kpi-title">Medications</div>
+        <div class="kpi-value">
+          {{data.medications}}
+        </div>
+        <div class="kpi-subtitle">
+          Administration records
+        </div>
+      </div>
+    </div>
+
+
+    <div class="kpi-card">
+      <div class="kpi-icon">🛏️</div>
+
+      <div>
+        <div class="kpi-title">Bed Occupancy</div>
+
+        <div class="kpi-value">
+          {{data.bed_occupancy}}%
+        </div>
+
+        <div class="progress">
+          <div
+            class="progress-fill"
+            style="width: {{data.bed_occupancy}}%">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- LOWER SECTION -->
+
+  <div class="content-grid">
+
+    <!-- MY WORK -->
+    <div class="panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>My Work Today</h2>
+          <p>Clinical activity requiring attention</p>
+        </div>
+
+        <span class="live-badge">
+          ● LIVE
+        </span>
+      </div>
+
+      <div class="work-message">
+
+        <div class="work-icon">
+          🩺
+        </div>
+
+        <div>
+
+          <strong>
+            {{data.my_tasks}} clinical tasks
+          </strong>
+
+          <p>
+            assigned to your clinical workflow.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LIVE ACTIVITY -->
+    <div class="panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h2>Live Clinical Activity</h2>
+          <p>Latest CareSync updates</p>
+        </div>
+
+        <span class="live-badge">
+          ● LIVE
+        </span>
+
+      </div>
+
+
+      <div
+        class="activity"
+        ng-repeat="item in data.activity">
+
+        <div class="activity-dot"></div>
+
+        <div class="activity-content">
+
+          <strong>
+            {{item.task || 'Clinical task updated'}}
+          </strong>
+
+          <span>
+            {{item.patient}}
+          </span>
+
+          <small>
+            {{item.updated}}
+          </small>
+
+        </div>
+
+      </div>
+
+      <div
+        class="empty"
+        ng-if="!data.activity.length">
+
+        No recent clinical activity.
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- INSIGHT -->
+
+  <div class="insight-panel">
+
+    <div class="insight-icon">
+      ✨
+    </div>
+
+    <div>
+
+      <div class="insight-title">
+        CareSync Insight
+      </div>
+
+      <div class="insight-text">
+
+        You currently have
+        <strong>{{data.urgent_tasks}}</strong>
+        high-priority clinical tasks requiring attention.
+
+        Your dashboard is connected to live CareSync records.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

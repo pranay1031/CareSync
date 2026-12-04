@@ -1,0 +1,121 @@
+<header class="caresync-header">
+
+  <!-- BRAND -->
+  <div class="caresync-brand"
+       ng-click="c.goHome()">
+
+    <div class="logo-circle">
+      <span class="logo-cross">+</span>
+    </div>
+
+    <div class="brand-text">
+      <div class="brand-name">CareSync</div>
+      <div class="brand-subtitle">
+        Healthcare Management
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- NAVIGATION -->
+
+  <nav class="caresync-nav">
+
+    <a href="?id=patients"
+       class="nav-item">
+
+      <span class="nav-icon">♙</span>
+      Patients
+
+    </a>
+
+
+    <a href="?id=care_plan"
+       class="nav-item">
+
+      <span class="nav-icon">♡</span>
+      Care Plans
+
+    </a>
+
+
+    <a href="?id=clinical_task"
+       class="nav-item">
+
+      <span class="nav-icon">✓</span>
+      Clinical Tasks
+
+    </a>
+
+
+    <a href="?id=bed_management"
+       class="nav-item">
+
+      <span class="nav-icon">▣</span>
+      Beds
+
+    </a>
+
+
+    <a href="?id=caresync_analytics"
+       class="nav-item analytics-link">
+
+      <span class="nav-icon">▥</span>
+      Analytics
+
+    </a>
+
+  </nav>
+
+
+  <!-- RIGHT SIDE -->
+
+  <div class="header-actions">
+
+    <!-- LIVE STATUS -->
+
+    <div class="live-status">
+
+      <span class="live-dot"></span>
+
+      <span>Live</span>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+
+    <button class="header-button"
+            aria-label="Notifications">
+
+      🔔
+
+      <span class="notification-badge">
+        3
+      </span>
+
+    </button>
+
+
+    <!-- PROFILE -->
+
+    <button class="profile-button">
+
+      <span class="profile-avatar">
+        {{data.initials}}
+      </span>
+
+      <span class="profile-name">
+        {{data.userName}}
+      </span>
+
+      <span class="profile-arrow">
+        ▾
+      </span>
+
+    </button>
+
+  </div>
+
+</header>

@@ -1,0 +1,29 @@
+<div class="panel panel-default">
+  <div class="panel-heading" style="background-color: #1a2332; color: white; display: flex; justify-content: space-between; align-items: center;">
+    <h3 class="panel-title" style="font-size: 16px; font-weight: bold;">🛏️ Cardiac ICU — Ward A (Predictive Bed Board)</h3>
+    <span class="badge" style="background-color: #14A098; color: white;">{{c.data.availableCount}} Available</span>
+  </div>
+  
+  <div class="panel-body" style="background: #f8fafc; padding: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px;">
+      
+      <div ng-repeat="bed in c.data.beds" 
+           ng-click="c.openBedDetails(bed)"
+           style="background: white; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer; border: 2px solid; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s;"
+           ng-style="{'border-color': bed.status === 'available' ? '#10B981' : (bed.bottleneck ? '#F59E0B' : '#EF4444')}">
+        
+        <div style="font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">{{bed.bed_number}}</div>
+        
+        <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;"
+             ng-style="{'color': bed.status === 'available' ? '#10B981' : (bed.bottleneck ? '#F59E0B' : '#EF4444')}">
+          {{bed.status}}
+        </div>
+        
+        <div style="font-size: 11px; color: #64748b; background: #f1f5f9; padding: 4px 6px; border-radius: 4px;">
+          {{bed.eta}}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

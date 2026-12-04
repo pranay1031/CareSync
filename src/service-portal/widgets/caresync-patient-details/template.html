@@ -1,0 +1,140 @@
+<div class="patient-details">
+
+  <div class="patient-header">
+
+    <button class="back-btn" ng-click="c.goBack()">
+      ← Back to Patients
+    </button>
+
+    <div class="header-content">
+      <div class="patient-avatar">
+        {{c.data.patient.name.charAt(0)}}
+      </div>
+
+      <div>
+        <h1>{{c.data.patient.name}}</h1>
+        <p>{{c.data.patient.number}}</p>
+      </div>
+
+      <span class="status">
+        {{c.data.patient.active ? 'Active' : 'Inactive'}}
+      </span>
+    </div>
+
+  </div>
+
+
+  <div class="patient-grid">
+
+    <div class="info-card">
+      <h3>Patient Information</h3>
+
+      <div class="info-row">
+        <span>Patient Name</span>
+        <strong>{{c.data.patient.name}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>FHIR Patient ID</span>
+        <strong>{{c.data.patient.fhir_id}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Age</span>
+        <strong>{{c.data.patient.age}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Gender</span>
+        <strong>{{c.data.patient.gender}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Blood Group</span>
+        <strong>{{c.data.patient.blood_group}}</strong>
+      </div>
+
+    </div>
+
+
+    <div class="info-card">
+      <h3>Clinical Information</h3>
+
+      <div class="info-row">
+        <span>Department</span>
+        <strong>{{c.data.patient.department}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Diagnosis</span>
+        <strong>{{c.data.patient.diagnosis}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Room</span>
+        <strong>{{c.data.patient.room}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Bed</span>
+        <strong>{{c.data.patient.bed}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Admission Date</span>
+        <strong>{{c.data.patient.admission_date}}</strong>
+      </div>
+
+    </div>
+
+
+    <div class="info-card">
+      <h3>Contact & Safety</h3>
+
+      <div class="info-row">
+        <span>Phone</span>
+        <strong>{{c.data.patient.phone}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Emergency Contact</span>
+        <strong>{{c.data.patient.emergency_contact}}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Allergies</span>
+        <strong>{{c.data.patient.allergies}}</strong>
+      </div>
+
+    </div>
+
+
+    <div class="quick-actions">
+
+      <h3>Patient Care</h3>
+
+      <div class="action-grid">
+
+        <button>
+          Clinical Tasks
+        </button>
+
+        <button>
+          Medications
+        </button>
+
+        <button>
+          Care Plan
+        </button>
+
+        <button>
+          Bed Management
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

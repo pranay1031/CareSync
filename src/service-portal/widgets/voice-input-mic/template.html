@@ -1,0 +1,9 @@
+<div class="voice-input-container" style="margin-bottom: 10px;">
+  <button type="button" 
+          id="caresync_mic_btn"
+          class="btn btn-primary" 
+          ng-click="c.toggleDictation($event)">
+    <i class="fa fa-microphone"></i> 
+    <span id="caresync_mic_label">{{c.isListening ? 'Listening... Speak now' : 'Click to Speak'}}</span>
+  </button>
+</div>
